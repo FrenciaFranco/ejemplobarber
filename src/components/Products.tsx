@@ -2,9 +2,12 @@
 
 import { useState, useRef } from "react";
 import { ShoppingBag, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePreferences } from "@/components/PreferencesProvider";
+import ceraImage from "../../products/cera.png";
+import aceiteImage from "../../products/aceite.png";
+import navajaImage from "../../products/navaja.png";
+import maquinaImage from "../../products/maquina.png";
 
 interface ProductItem {
     id: number;
@@ -19,7 +22,7 @@ const products: ProductItem[] = [
         id: 1,
         name: { es: "Cera para el pelo", en: "Hair wax", ca: "Cera per al cabell" },
         priceEur: 19.9,
-        image: "/products/cera.png",
+        image: ceraImage.src,
         description: {
             es: "Fijacion fuerte con acabado mate natural para un estilo duradero.",
             en: "Strong hold with a natural matte finish for long-lasting style.",
@@ -30,7 +33,7 @@ const products: ProductItem[] = [
         id: 2,
         name: { es: "Aceite de barba", en: "Beard oil", ca: "Oli de barba" },
         priceEur: 24.9,
-        image: "/products/aceite.png",
+        image: aceiteImage.src,
         description: {
             es: "Hidrata y suaviza tu barba, con un exclusivo aroma amaderado.",
             en: "Hydrates and softens your beard, with an exclusive woody scent.",
@@ -41,7 +44,7 @@ const products: ProductItem[] = [
         id: 3,
         name: { es: "Navaja de afeitar", en: "Straight razor", ca: "Navalla d'afaitar" },
         priceEur: 39.9,
-        image: "/products/navaja.png",
+        image: navajaImage.src,
         description: {
             es: "Consigue la precision de un barbero profesional desde casa.",
             en: "Get professional barber precision at home.",
@@ -52,7 +55,7 @@ const products: ProductItem[] = [
         id: 4,
         name: { es: "Maquina / cortapelos", en: "Clipper machine", ca: "Maquina / talla-cabells" },
         priceEur: 89.9,
-        image: "/products/maquina.png",
+        image: maquinaImage.src,
         description: {
             es: "Potencia y precision excepcionales para cortes perfectos.",
             en: "Exceptional power and precision for perfect cuts.",
@@ -157,12 +160,11 @@ export function Products() {
                                     onClick={() => setSelectedImage(product.image)}
                                 >
                                     <div className="absolute inset-0 bg-white/50 dark:bg-[radial-gradient(circle_at_center,rgba(214,175,105,0.12),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                                    <Image
+                                    <img
                                         src={product.image}
                                         alt={product.name[language]}
-                                        width={300}
-                                        height={300}
                                         className="object-contain h-full w-full drop-shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_15px_30px_rgba(0,0,0,0.7)] transition-transform duration-700 ease-out group-hover:scale-110"
+                                        loading="lazy"
                                     />
                                     <div className="absolute top-4 right-4 bg-white/80 dark:bg-black/50 backdrop-blur-md p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                                         <ZoomIn size={18} className="text-neutral-700 dark:text-white/80" />
@@ -236,11 +238,11 @@ export function Products() {
                             className="relative w-full max-w-4xl h-[80vh]"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <Image
+                            <img
                                 src={selectedImage}
                                 alt={copy.expandedProduct}
-                                fill
-                                className="object-contain"
+                                className="h-full w-full object-contain"
+                                loading="lazy"
                             />
                         </motion.div>
                     </motion.div>

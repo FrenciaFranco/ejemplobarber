@@ -15,7 +15,7 @@ import { PreferencesButtons } from "@/components/PreferencesButtons";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-900">
+    <main className="min-h-screen relative marble-section selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-900">
       <Navbar />
       <Hero />
       <Claims />

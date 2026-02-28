@@ -4,7 +4,7 @@ type SeoLanguage = "es" | "en" | "ca";
 
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://pampabarber.com";
+  "https://barcelonabarber.com";
 
 export const siteUrl = rawSiteUrl.endsWith("/") ? rawSiteUrl.slice(0, -1) : rawSiteUrl;
 
@@ -14,20 +14,20 @@ export const defaultKeywords = [
   "barbero barcelona",
   "corte de pelo barcelona",
   "barba y corte barcelona",
-  "barberia meridiana",
-  "barberia sagrada familia",
+  "barcelona barber",
+  "barberia zona centro",
   "reserva barberia booksy",
-  "pampa barber",
+  "plantilla web barberia",
 ];
 
 const localFaqByLanguage: Record<SeoLanguage, Array<{ question: string; answer: string }>> = {
   es: [
     {
-      question: "Donde esta PAMPA Barber en Barcelona?",
-      answer: "Estamos en Avinguda Meridiana, 1, Local 2, 08018, Barcelona.",
+      question: "Donde esta Barcelona Barber en Barcelona?",
+      answer: "Direccion de ejemplo: Calle Ejemplo, 123, 08000, Barcelona.",
     },
     {
-      question: "Como reservo una cita en PAMPA Barber?",
+      question: "Como reservo una cita en Barcelona Barber?",
       answer: "Puedes reservar online en Booksy, disponible 24/7.",
     },
     {
@@ -36,17 +36,17 @@ const localFaqByLanguage: Record<SeoLanguage, Array<{ question: string; answer: 
         "Realizamos corte de cabello, barba completa, barba express, diseno de cejas, limpieza facial y packs de corte + barba.",
     },
     {
-      question: "PAMPA Barber tiene buenas resenas?",
+      question: "Barcelona Barber tiene buenas resenas?",
       answer: `Si. Nuestros clientes nos valoran con ${BOOKSY_RATING}/5 en Booksy.`,
     },
   ],
   en: [
     {
-      question: "Where is PAMPA Barber located in Barcelona?",
-      answer: "We are at Avinguda Meridiana, 1, Local 2, 08018, Barcelona.",
+      question: "Where is Barcelona Barber located in Barcelona?",
+      answer: "Example address: Example Street, 123, 08000, Barcelona.",
     },
     {
-      question: "How do I book an appointment at PAMPA Barber?",
+      question: "How do I book an appointment at Barcelona Barber?",
       answer: "You can book online on Booksy, available 24/7.",
     },
     {
@@ -55,17 +55,17 @@ const localFaqByLanguage: Record<SeoLanguage, Array<{ question: string; answer: 
         "We provide haircut, full beard, express beard, eyebrow design, facial clean service, and haircut + beard combos.",
     },
     {
-      question: "Does PAMPA Barber have good reviews?",
+      question: "Does Barcelona Barber have good reviews?",
       answer: `Yes. Our clients rate us ${BOOKSY_RATING}/5 on Booksy.`,
     },
   ],
   ca: [
     {
-      question: "On es troba PAMPA Barber a Barcelona?",
-      answer: "Som a Avinguda Meridiana, 1, Local 2, 08018, Barcelona.",
+      question: "On es troba Barcelona Barber a Barcelona?",
+      answer: "Adreca d'exemple: Carrer Exemple, 123, 08000, Barcelona.",
     },
     {
-      question: "Com puc reservar una cita a PAMPA Barber?",
+      question: "Com puc reservar una cita a Barcelona Barber?",
       answer: "Pots reservar online a Booksy, disponible 24/7.",
     },
     {
@@ -74,7 +74,7 @@ const localFaqByLanguage: Record<SeoLanguage, Array<{ question: string; answer: 
         "Fem tall de cabell, barba completa, barba express, disseny de celles, neteja facial i packs de tall + barba.",
     },
     {
-      question: "PAMPA Barber te bones ressenyes?",
+      question: "Barcelona Barber te bones ressenyes?",
       answer: `Si. Els nostres clients ens valoren amb ${BOOKSY_RATING}/5 a Booksy.`,
     },
   ],
@@ -90,19 +90,19 @@ export function getStructuredData() {
       "@context": "https://schema.org",
       "@type": "BarberShop",
       "@id": `${siteUrl}/#barbershop`,
-      name: "PAMPA Barber",
+      name: "Barcelona Barber",
       image: `${siteUrl}/silla.png`,
       url: siteUrl,
       description: BOOKSY_DESCRIPTION,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Avinguda Meridiana, 1, Local 2",
+        streetAddress: "Calle Ejemplo, 123",
         addressLocality: "Barcelona",
-        postalCode: "08018",
+        postalCode: "08000",
         addressCountry: "ES",
       },
-      areaServed: ["Barcelona", "Sagrada Familia", "Meridiana"],
-      sameAs: [BOOKSY_URL, "https://maps.app.goo.gl/1FYCZyfpktLx4L8q8"],
+      areaServed: ["Barcelona", "Zona Centro"],
+      sameAs: [BOOKSY_URL, "https://www.google.com/maps/search/Barcelona+Barber"],
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: BOOKSY_RATING,
@@ -119,7 +119,7 @@ export function getStructuredData() {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "PAMPA Barber",
+      name: "Barcelona Barber",
       inLanguage: "es",
     },
     {

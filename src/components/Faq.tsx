@@ -10,16 +10,16 @@ export function Faq() {
     language === "en"
       ? {
           title: "FAQ",
-          subtitle: "Quick answers about PAMPA Barber, Booksy bookings, and our location in Barcelona.",
+          subtitle: "Quick answers for Barcelona Barber template: bookings, services, and location.",
         }
       : language === "ca"
         ? {
             title: "Preguntes frequents",
-            subtitle: "Respostes rapides sobre PAMPA Barber, les reserves a Booksy i la nostra ubicacio a Barcelona.",
+            subtitle: "Respostes rapides de la plantilla Barcelona Barber: reserves, serveis i ubicacio.",
           }
         : {
             title: "FAQ",
-            subtitle: "Respuestas rapidas sobre PAMPA Barber, reservas en Booksy y nuestra ubicacion en Barcelona.",
+            subtitle: "Respuestas rapidas de la plantilla Barcelona Barber: reservas, servicios y ubicacion.",
           };
 
   return (

@@ -1,72 +1,69 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { LiquidMetal } from "@paper-design/shaders-react";
-import {
-    BOOKSY_DESCRIPTION,
-    BOOKSY_URL,
-    BOOKSY_GALLERY_IMAGES,
-} from "@/lib/booksy";
+import { BOOKSY_URL } from "@/lib/booksy";
 import { usePreferences } from "@/components/PreferencesProvider";
+import heroCover from "../../images/ff6ecd98-a0b4-4b8e-bb95-7d32fdf58ede.png";
 
 export function Hero() {
     const { language } = usePreferences();
     const sectionRef = useRef<HTMLElement>(null);
     const [isVisible, setIsVisible] = useState(true);
 
-    // Pause shader when hero scrolls out of view to save GPU
     useEffect(() => {
         const el = sectionRef.current;
-        if (!el) return;
+        if (!el) {
+            return;
+        }
+
         const observer = new IntersectionObserver(
             ([entry]) => setIsVisible(entry.isIntersecting),
             { threshold: 0 }
         );
+
         observer.observe(el);
+
         return () => observer.disconnect();
     }, []);
 
     const copy = language === "en"
         ? {
-            titleTop: "PAMPA Barber is not a traditional barbershop.",
+            titleTop: "Barcelona Barber",
             subtitle: (
                 <>
-                    <p>It's a space for those who understand the value of detail.</p>
-                    <p className="text-white font-normal mt-2">Refined technique. Real precision. Minimalist aesthetics.</p>
-                    <p className="mt-2">We don't improvise here: your image is designed.</p>
-                    <p>The 5★ are a consequence, not a promise.</p>
-                    <p className="text-white text-lg md:text-xl font-normal mt-4">Book when you are ready to elevate your standards.</p>
+                    <p>Demo content ready to adapt for any barbershop.</p>
+                    <p className="text-neutral-200 font-normal mt-2">Example address: Calle Ejemplo 123, Barcelona.</p>
+                    <p className="mt-2">Editable services, photos, reviews, and booking links.</p>
+                    <p className="text-neutral-100 text-lg md:text-xl font-normal mt-4">Use this layout as your sales template.</p>
                 </>
             ),
             reserve: "Book appointment",
             prices: "View services and prices",
         }
-        : language === "ca"
+            : language === "ca"
             ? {
-                titleTop: "PAMPA Barber no és una barberia tradicional.",
+                titleTop: "Barcelona Barber",
                 subtitle: (
                     <>
-                        <p>És un espai per a qui entén el valor del detall.</p>
-                        <p className="text-white font-normal mt-2">Tècnica depurada. Precisió real. Estètica minimalista.</p>
-                        <p className="mt-2">Aquí no s'improvisa: es dissenya la teva imatge.</p>
-                        <p>Les 5★ són conseqüència, no promesa.</p>
-                        <p className="text-white text-lg md:text-xl font-normal mt-4">Reserva quan estiguis llest per elevar el teu estàndard.</p>
+                        <p>Contingut de demo preparat per adaptar a qualsevol barberia.</p>
+                        <p className="text-neutral-200 font-normal mt-2">Adreca d'exemple: Carrer Exemple 123, Barcelona.</p>
+                        <p className="mt-2">Serveis, fotos, ressenyes i enllacos editables.</p>
+                        <p className="text-neutral-100 text-lg md:text-xl font-normal mt-4">Fes-la servir com a plantilla comercial.</p>
                     </>
                 ),
                 reserve: "Reservar cita",
                 prices: "Veure serveis i preus",
             }
             : {
-                titleTop: "PAMPA Barber no es una barbería tradicional.",
+                titleTop: "Barcelona Barber",
                 subtitle: (
                     <>
-                        <p>Es un espacio para quienes entienden el valor del detalle.</p>
-                        <p className="text-white font-normal mt-2">Técnica depurada. Precisión real. Estética minimalista.</p>
-                        <p className="mt-2">Aquí no se improvisa: se diseña tu imagen.</p>
-                        <p>Las 5★ son consecuencia, no promesa.</p>
-                        <p className="text-white text-lg md:text-xl font-normal mt-4">Reserva cuando estés listo para elevar tu estándar.</p>
+                        <p>Contenido de demo listo para adaptar a cualquier barberia.</p>
+                        <p className="text-neutral-200 font-normal mt-2">Direccion de ejemplo: Calle Ejemplo 123, Barcelona.</p>
+                        <p className="mt-2">Servicios, fotos, resenas y enlaces totalmente editables.</p>
+                        <p className="text-neutral-100 text-lg md:text-xl font-normal mt-4">Usala como plantilla para vender a barberias.</p>
                     </>
                 ),
                 reserve: "Reservar cita",
@@ -74,9 +71,8 @@ export function Hero() {
             };
 
     return (
-        <section ref={sectionRef} className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-neutral-950 text-white">
-            {/* LiquidMetal shader — rendered at low res (480×320) and scaled up for performance */}
-            <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        <section ref={sectionRef} className="relative w-full min-h-screen flex items-center justify-center overflow-hidden text-white bg-neutral-950">
+            <div aria-hidden className="pointer-events-none absolute inset-0 z-0 hidden md:block">
                 <div className="absolute inset-0 overflow-hidden flex items-center justify-center">
                     <div
                         style={{
@@ -106,8 +102,8 @@ export function Hero() {
                         />
                     </div>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent" />
             </div>
+            <div aria-hidden className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(900px_500px_at_10%_10%,rgba(0,0,0,0.65),transparent_70%),radial-gradient(700px_400px_at_90%_80%,rgba(18,18,18,0.7),transparent_70%),linear-gradient(180deg,rgba(10,10,10,0.94)_0%,rgba(12,12,12,0.82)_100%)]" />
 
             <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-12 mt-20">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -128,7 +124,7 @@ export function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-base md:text-lg lg:text-xl text-neutral-400 max-w-2xl mb-12 font-light tracking-wide flex flex-col gap-1.5"
+                            className="text-base md:text-lg lg:text-xl text-neutral-300 max-w-2xl mb-12 font-light tracking-wide flex flex-col gap-1.5"
                         >
                             {copy.subtitle}
                         </motion.div>
@@ -150,7 +146,7 @@ export function Hero() {
                             </a>
                             <a
                                 href="#servicios"
-                                className="bg-transparent border border-white/30 text-white px-6 py-3 md:px-8 md:py-4 rounded-none font-medium text-base md:text-lg hover:bg-white/10 transition-colors w-full sm:w-auto"
+                                className="bg-transparent border border-white/35 text-white px-6 py-3 md:px-8 md:py-4 rounded-none font-medium text-base md:text-lg hover:bg-white/10 transition-colors w-full sm:w-auto"
                             >
                                 {copy.prices}
                             </a>
@@ -161,21 +157,15 @@ export function Hero() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative h-[420px] md:h-[560px] overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
+                        className="relative h-[420px] md:h-[560px] overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.65)] border border-white/20"
                     >
-                        <Image
-                            src="/silla.png"
-                            alt="Interior de PAMPA Barber"
+                        <img
+                            src={heroCover.src}
+                            alt="Interior de Barcelona Barber"
                             className="h-full w-full object-cover"
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            loading="eager"
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_92%_at_50%_50%,transparent_58%,rgba(8,8,8,0.56)_84%,rgba(8,8,8,0.94)_100%)]" />
-                        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.14)_0%,transparent_28%,transparent_72%,rgba(0,0,0,0.45)_100%)]" />
-                        <div className="pointer-events-none absolute inset-0 border border-white/10" />
-                        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/55 to-transparent" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/55 via-transparent to-neutral-950/20" />
+                        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,transparent_42%,rgba(0,0,0,0.52)_100%)]" />
                     </motion.div>
                 </div>
             </div>

@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Instagram, X, ZoomIn, ZoomOut } from "lucide-react";
-import { BOOKSY_GALLERY_IMAGES } from "@/lib/booksy";
+import { BOOKSY_GALLERY_IMAGES, BOOKSY_URL } from "@/lib/booksy";
 import { usePreferences } from "@/components/PreferencesProvider";
 
 export function Gallery() {
     const { language } = usePreferences();
     const images = useMemo(
-        () => BOOKSY_GALLERY_IMAGES.filter((image) => image.includes("/inspiration/")),
+        () => BOOKSY_GALLERY_IMAGES,
         []
     );
     const [activeIndex, setActiveIndex] = useState(0);
@@ -59,8 +59,8 @@ export function Gallery() {
 
     const copy = language === "en"
         ? {
-            title: "Style.",
-            subtitle: "Real cuts, clean finishes, and studio details in a more visual and modern format.",
+            title: "Our cuts.",
+            subtitle: "Real haircuts from our barbers, shown in high quality.",
             prevPhoto: "Previous photo",
             nextPhoto: "Next photo",
             goToPhoto: "Go to photo",
@@ -68,13 +68,13 @@ export function Gallery() {
             zoomOut: "Zoom out",
             zoomIn: "Zoom in",
             viewFullGallery: "View full gallery",
-            styleAlt: "PAMPA Barber Style",
+            styleAlt: "Barcelona Barber Style",
             thumbAlt: "Thumbnail",
         }
         : language === "ca"
             ? {
-                title: "Estil.",
-                subtitle: "Talls reals, acabats nets i detalls de l'estudi en un format mes visual i modern.",
+                title: "Els nostres talls.",
+                subtitle: "Talls reals dels nostres barbers, mostrats amb alta qualitat.",
                 prevPhoto: "Foto anterior",
                 nextPhoto: "Foto seguent",
                 goToPhoto: "Anar a la foto",
@@ -82,12 +82,12 @@ export function Gallery() {
                 zoomOut: "Reduir zoom",
                 zoomIn: "Augmentar zoom",
                 viewFullGallery: "Veure galeria completa",
-                styleAlt: "Estil PAMPA Barber",
+                styleAlt: "Estil Barcelona Barber",
                 thumbAlt: "Miniatura",
             }
             : {
-                title: "Estilo.",
-                subtitle: "Cortes reales, acabados limpios y detalles del estudio en un formato mas visual y moderno.",
+                title: "Nuestros cortes.",
+                subtitle: "Cortes reales de nuestros barberos, mostrados en alta calidad.",
                 prevPhoto: "Foto anterior",
                 nextPhoto: "Foto siguiente",
                 goToPhoto: "Ir a foto",
@@ -95,7 +95,7 @@ export function Gallery() {
                 zoomOut: "Reducir zoom",
                 zoomIn: "Aumentar zoom",
                 viewFullGallery: "Ver galeria completa",
-                styleAlt: "PAMPA Barber Style",
+                styleAlt: "Barcelona Barber Style",
                 thumbAlt: "Miniatura",
             };
 
@@ -110,13 +110,13 @@ export function Gallery() {
                         </p>
                     </div>
                     <a
-                        href="https://instagram.com/pampabarberbcn"
+                        href={BOOKSY_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white px-6 py-3 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
                     >
                         <Instagram size={18} />
-                        <span className="text-sm font-medium tracking-wide">@pampabarberbcn</span>
+                        <span className="text-sm font-medium tracking-wide">Booksy Profile</span>
                     </a>
                 </div>
 
@@ -292,7 +292,7 @@ export function Gallery() {
 
                 <div className="mt-10 flex justify-center">
                     <a
-                        href="https://booksy.com/es-es/121866_pampa-barber_barberia_48863_barcelona"
+                        href={BOOKSY_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-neutral-900 dark:text-white font-medium text-sm border-b border-neutral-900 dark:border-white pb-1 hover:text-neutral-500 hover:border-neutral-500 transition-colors"

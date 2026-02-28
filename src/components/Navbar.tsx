@@ -101,7 +101,7 @@ export function Navbar() {
         <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${navTheme.container}`}>
             <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between pointer-events-auto">
                 <a href="#" className={`text-2xl font-serif font-bold tracking-tighter ${navTheme.logo}`}>
-                    PAMPA <span className={`font-sans text-lg font-normal ${navTheme.logoSub}`}>Barber</span>
+                    BARCELONA <span className={`font-sans text-lg font-normal ${navTheme.logoSub}`}>Barber</span>
                 </a>
 
                 <div className="hidden md:flex items-center gap-8">

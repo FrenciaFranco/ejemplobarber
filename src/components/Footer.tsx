@@ -9,7 +9,7 @@ export function Footer() {
     const { language } = usePreferences();
     const copy = language === "en"
         ? {
-            brand: "The essence of classic barbershop culture adapted to the modern man. Haircut, detail, and a noise-free experience.",
+            brand: "Barcelona Barber is a demo website template to present services, visual style, and booking flow for any barbershop.",
             visitUs: "Visit us",
             schedule: "Hours",
             checkBooksy: "Check on Booksy.",
@@ -23,11 +23,11 @@ export function Footer() {
             terms: "Terms",
             privacy: "Privacy",
             localPage1: "Barcelona barbershop",
-            localPage2: "Meridiana and Ciutadella",
+            localPage2: "Neighborhood example",
         }
         : language === "ca"
             ? {
-                brand: "L'essencia de la barberia classica adaptada a l'home modern. Tall, detall i una experiencia sense soroll.",
+                brand: "Barcelona Barber es una plantilla demo per mostrar serveis, estil visual i reserva a qualsevol barberia.",
                 visitUs: "Visita'ns",
                 schedule: "Horaris",
                 checkBooksy: "Consulta-ho a Booksy.",
@@ -41,10 +41,10 @@ export function Footer() {
                 terms: "Termes",
                 privacy: "Privacitat",
                 localPage1: "Barberia Barcelona",
-                localPage2: "Meridiana i Ciutadella",
+                localPage2: "Barri d'exemple",
             }
             : {
-                brand: "La esencia de la barberia clasica adaptada al hombre moderno. Corte, detalle y una experiencia libre de ruido.",
+                brand: "Barcelona Barber es una plantilla demo para mostrar servicios, estilo visual y reserva para cualquier barberia.",
                 visitUs: "Visitanos",
                 schedule: "Horarios",
                 checkBooksy: "Consultar en Booksy.",
@@ -58,75 +58,75 @@ export function Footer() {
                 terms: "Terminos",
                 privacy: "Privacidad",
                 localPage1: "Barberia Barcelona",
-                localPage2: "Meridiana y Ciutadella",
+                localPage2: "Barrio ejemplo",
             };
 
     return (
-        <footer className="bg-neutral-900 text-neutral-400 border-t border-neutral-800 pt-20 pb-10">
+        <footer className="bg-[linear-gradient(180deg,#f4f4f4_0%,#eceff2_100%)] text-neutral-600 border-t border-neutral-300 pt-20 pb-10">
             <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between gap-12">
                 {/* Brand */}
                 <div className="md:w-1/3 flex flex-col items-start text-left">
-                    <span className="text-2xl font-serif font-bold tracking-tighter text-white mb-6">
-                        PAMPA <span className="text-neutral-500 font-sans text-lg font-normal">Barber</span>
+                    <span className="text-2xl font-serif font-bold tracking-tighter text-neutral-900 mb-6">
+                        BARCELONA <span className="text-neutral-600 font-sans text-lg font-normal">Barber</span>
                     </span>
                     <p className="font-light leading-relaxed mb-6 max-w-[80%] text-sm">
                         {copy.brand}
                     </p>
                     <a
-                        href="https://instagram.com/pampabarberbcn"
+                        href={BOOKSY_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-white hover:text-neutral-400 transition-colors"
+                        className="flex items-center gap-2 text-neutral-900 hover:text-neutral-600 transition-colors"
                     >
                         <Instagram size={20} />
-                        <span className="text-sm font-medium tracking-wide">@pampabarberbcn</span>
+                        <span className="text-sm font-medium tracking-wide">Booksy link (editable)</span>
                     </a>
                 </div>
 
                 {/* Info/Links */}
                 <div className="md:w-2/3 grid grid-cols-2 md:grid-cols-3 gap-8 text-sm">
                     <div className="flex flex-col gap-4">
-                        <h4 className="text-white font-semibold uppercase tracking-widest text-xs mb-2">{copy.visitUs}</h4>
+                        <h4 className="text-neutral-900 font-semibold uppercase tracking-widest text-xs mb-2">{copy.visitUs}</h4>
                         <span className="font-light leading-relaxed">
-                            Avinguda Meridiana, 1<br /> Local 2<br />
-                            08018, Barcelona
+                            Calle Ejemplo, 123<br />
+                            08000, Barcelona
                         </span>
                         <a
-                            href="https://maps.google.com/?q=Avinguda+Meridiana,1,08018,Barcelona"
+                            href="https://www.google.com/maps/search/Barcelona+Barber"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:underline w-fit mt-2"
+                            className="text-neutral-900 hover:underline w-fit mt-2"
                         >
                             Google Maps
                         </a>
                     </div>
 
                     <div className="flex flex-col gap-4 text-left">
-                        <h4 className="text-white font-semibold uppercase tracking-widest text-xs mb-2">{copy.schedule}</h4>
+                        <h4 className="text-neutral-900 font-semibold uppercase tracking-widest text-xs mb-2">{copy.schedule}</h4>
                         <span className="font-light">
                             {copy.checkBooksy}
                         </span>
-                        <a href={BOOKSY_URL} target="_blank" rel="noopener noreferrer" className="text-white underline font-medium hover:text-neutral-400 w-fit">{copy.seeHours}</a>
+                        <a href={BOOKSY_URL} target="_blank" rel="noopener noreferrer" className="text-neutral-900 underline font-medium hover:text-neutral-600 w-fit">{copy.seeHours}</a>
                     </div>
 
                     <div className="flex flex-col gap-4 text-left">
-                        <h4 className="text-white font-semibold uppercase tracking-widest text-xs mb-2">{copy.pages}</h4>
-                        <a href="#servicios" className="hover:text-white transition-colors w-fit">{copy.services}</a>
-                        <a href="#estilo" className="hover:text-white transition-colors w-fit">{copy.style}</a>
-                        <a href="#resenas" className="hover:text-white transition-colors w-fit">{copy.reviews}</a>
-                        <a href="#ubicacion" className="hover:text-white transition-colors w-fit">{copy.location}</a>
-                        <a href="#faq" className="hover:text-white transition-colors w-fit">FAQ</a>
-                        <a href="/barberia-barcelona" className="hover:text-white transition-colors w-fit">{copy.localPage1}</a>
-                        <a href="/barberia-meridiana-ciutadella" className="hover:text-white transition-colors w-fit">{copy.localPage2}</a>
+                        <h4 className="text-neutral-900 font-semibold uppercase tracking-widest text-xs mb-2">{copy.pages}</h4>
+                        <a href="#servicios" className="hover:text-neutral-900 transition-colors w-fit">{copy.services}</a>
+                        <a href="#estilo" className="hover:text-neutral-900 transition-colors w-fit">{copy.style}</a>
+                        <a href="#resenas" className="hover:text-neutral-900 transition-colors w-fit">{copy.reviews}</a>
+                        <a href="#ubicacion" className="hover:text-neutral-900 transition-colors w-fit">{copy.location}</a>
+                        <a href="#faq" className="hover:text-neutral-900 transition-colors w-fit">FAQ</a>
+                        <a href="/barberia-barcelona" className="hover:text-neutral-900 transition-colors w-fit">{copy.localPage1}</a>
+                        <a href="/barberia-meridiana-ciutadella" className="hover:text-neutral-900 transition-colors w-fit">{copy.localPage2}</a>
                     </div>
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center text-xs font-light tracking-wide gap-4">
-                <span>&copy; {currentYear} PAMPA Barber. {copy.rights}</span>
-                <div className="flex bg-neutral-800 p-1 rounded-full px-4 gap-4 text-neutral-500">
-                    <a href="#" className="hover:text-white transition-colors">{copy.terms}</a>
-                    <a href="#" className="hover:text-white transition-colors">{copy.privacy}</a>
+            <div className="max-w-7xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-neutral-300 flex flex-col md:flex-row justify-between items-center text-xs font-light tracking-wide gap-4">
+                <span>&copy; {currentYear} Barcelona Barber. {copy.rights}</span>
+                <div className="flex bg-white p-1 rounded-full px-4 gap-4 text-neutral-500 border border-neutral-300">
+                    <a href="#" className="hover:text-neutral-900 transition-colors">{copy.terms}</a>
+                    <a href="#" className="hover:text-neutral-900 transition-colors">{copy.privacy}</a>
                 </div>
             </div>
         </footer>

@@ -19,8 +19,8 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Barberia en Barcelona | PAMPA Barber",
-    template: "%s | PAMPA Barber",
+    default: "Barberia en Barcelona | Barcelona Barber",
+    template: "%s | Barcelona Barber",
   },
   description: BOOKSY_DESCRIPTION,
   keywords: defaultKeywords,
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Barberia en Barcelona | PAMPA Barber",
+    title: "Barberia en Barcelona | Barcelona Barber",
     description: BOOKSY_DESCRIPTION,
     url: "/",
-    siteName: "PAMPA Barber",
+    siteName: "Barcelona Barber",
     locale: "es_ES",
     type: "website",
     images: [
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
         url: "/silla.png",
         width: 1200,
         height: 630,
-        alt: "PAMPA Barber en Barcelona",
+        alt: "Barcelona Barber en Barcelona",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Barberia en Barcelona | PAMPA Barber",
+    title: "Barberia en Barcelona | Barcelona Barber",
     description: BOOKSY_DESCRIPTION,
     images: ["/silla.png"],
   },
@@ -71,9 +71,9 @@ export default function RootLayout({
   const jsonLd = getStructuredData();
 
   return (
-    <html lang="es" className="scroll-smooth dark" suppressHydrationWarning>
+    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${playfair.variable} antialiased font-sans bg-[#F9F9F9] dark:bg-[#0a0a0a] text-neutral-900 dark:text-neutral-100`}
+        className={`${inter.variable} ${playfair.variable} antialiased font-sans text-neutral-900`}
       >
         <ThemeProvider>
           <PreferencesProvider>{children}</PreferencesProvider>
@@ -90,7 +90,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "PAMPA Barber",
+              name: "Barcelona Barber",
               url: siteUrl,
               sameAs: [BOOKSY_URL],
             }),

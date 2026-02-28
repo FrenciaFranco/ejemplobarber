@@ -28,42 +28,40 @@ export function Barbers() {
   const barberDetailsByName: Record<string, { role: string; experience: string; details: string }> =
     language === "en"
       ? {
-          Octavio: {
+          Alex: {
             role: "Barber",
-            experience: "15 years of experience",
-            details: "Design specialist. He has worked in several countries, including Argentina and Portugal.",
+            experience: "8 years of experience",
+            details: "Specialist in fades, classic cuts, and personalized style consulting.",
           },
-          Freli: {
+          Marco: {
             role: "Barber",
-            experience: "10 years of experience",
-            details: "Specialist in haircut and beard care with strong attention to detail. He has worked in Ecuador.",
+            experience: "6 years of experience",
+            details: "Focused on beard care, clean finishes, and precise shaping.",
           },
         }
       : language === "ca"
         ? {
-            Octavio: {
+            Alex: {
               role: "Barber",
-              experience: "15 anys d'experiencia",
-              details: "Especialista en disseny. Ha treballat en diversos paisos, com Argentina i Portugal.",
+              experience: "8 anys d'experiencia",
+              details: "Especialista en fades, tall classic i assessoria d'estil.",
             },
-            Freli: {
+            Marco: {
               role: "Barber",
-              experience: "10 anys d'experiencia",
-              details:
-                "Especialista en tall i barba amb atencio al detall. Ha treballat en diversos paisos, com l'Equador.",
+              experience: "6 anys d'experiencia",
+              details: "Especialitzat en barba, perfilat i acabats nets.",
             },
           }
         : {
-            Octavio: {
+            Alex: {
               role: "Barbero",
-              experience: "15 anos de experiencia",
-              details: "Especialista en diseno. Ha trabajado en varios paises del mundo, como Argentina y Portugal.",
+              experience: "8 anos de experiencia",
+              details: "Especialista en fades, corte clasico y asesoria de estilo.",
             },
-            Freli: {
+            Marco: {
               role: "Barbero",
-              experience: "10 anos de experiencia",
-              details:
-                "Especialista en corte y barba con atencion al detalle. Ha trabajado en varios paises del mundo, como Ecuador.",
+              experience: "6 anos de experiencia",
+              details: "Especializado en barba, perfilado y acabados limpios.",
             },
           };
 
@@ -99,7 +97,7 @@ export function Barbers() {
               <div className="relative z-10 flex items-center gap-4 md:gap-5">
                 <img
                   src={barber.image}
-                  alt={`${copy.altPrefix} ${barber.name} en PAMPA Barber`}
+                  alt={`${copy.altPrefix} ${barber.name} en Barcelona Barber`}
                   className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-white/80 dark:border-white/10 shadow-sm"
                   loading="lazy"
                 />

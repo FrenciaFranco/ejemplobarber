@@ -19,16 +19,25 @@ interface Service {
 }
 
 const servicesList: Service[] = [
-    { name: { es: "Corte de cabello", en: "Haircut", ca: "Tall de cabell" }, priceEur: 21, durationMinutes: 45, category: ["Corte"], booksyName: "Corte de cabello", popular: true },
     { name: { es: "Corte + Barba Express", en: "Haircut + Express Beard", ca: "Tall + Barba Express" }, priceEur: 29, durationMinutes: 45, category: ["Corte", "Barba"], booksyName: "Corte + Barba Express", popular: true },
     { name: { es: "Corte + Barba Completa", en: "Haircut + Full Beard", ca: "Tall + Barba Completa" }, priceEur: 33, durationMinutes: 60, category: ["Corte", "Barba"], booksyName: "Corte + Barba Completa", popular: true },
+    { name: { es: "Corte + Barba Completa + Limpieza facial", en: "Haircut + Full Beard + Facial Clean", ca: "Tall + Barba Completa + Neteja facial" }, priceEur: 38, durationMinutes: 60, category: ["Corte", "Barba"], booksyName: "Corte + Barba Completa + Limpieza facial" },
+    { name: { es: "Combo Total", en: "Total Combo", ca: "Combo Total" }, priceEur: 45, durationMinutes: 75, category: ["Corte", "Barba"], booksyName: "Combo Total", popular: true },
+
+    { name: { es: "Corte de cabello", en: "Haircut", ca: "Tall de cabell" }, priceEur: 21, durationMinutes: 45, category: ["Corte"], booksyName: "Corte de cabello", popular: true },
+    { name: { es: "Corte Premium", en: "Premium Haircut", ca: "Tall Premium" }, priceEur: 29, durationMinutes: 60, category: ["Corte"], booksyName: "Corte Premium", popular: true },
+    { name: { es: "Corte + Limpieza facial", en: "Haircut + Facial Clean", ca: "Tall + Neteja facial" }, priceEur: 25, durationMinutes: 45, category: ["Corte"], booksyName: "Corte + Limpieza facial" },
+    { name: { es: "Corte jubilado", en: "Senior haircut", ca: "Tall jubilat" }, priceEur: 16, durationMinutes: 30, category: ["Corte"], booksyName: "Corte jubilado" },
+
     { name: { es: "Barba Completa", en: "Full Beard", ca: "Barba Completa" }, priceEur: 16, durationMinutes: 30, category: ["Barba"], booksyName: "Barba Completa" },
     { name: { es: "Barba Express", en: "Express Beard", ca: "Barba Express" }, priceEur: 12, durationMinutes: 20, category: ["Barba"], booksyName: "Barba Express" },
-    { name: { es: "Corte + Barba Completa + Limpieza facial", en: "Haircut + Full Beard + Facial Clean", ca: "Tall + Barba Completa + Neteja facial" }, priceEur: 38, durationMinutes: 60, category: ["Corte", "Barba", "Extra"], booksyName: "Corte + Barba Completa + Limpieza facial" },
-    { name: { es: "Corte + Limpieza facial", en: "Haircut + Facial Clean", ca: "Tall + Neteja facial" }, priceEur: 25, durationMinutes: 45, category: ["Corte", "Extra"], booksyName: "Corte + Limpieza facial" },
+    { name: { es: "Afeitado tradicional", en: "Traditional shave", ca: "Afaitat tradicional" }, priceEur: 14, durationMinutes: 30, category: ["Barba"], booksyName: "Afeitado tradicional" },
+    { name: { es: "Perfilado de barba premium", en: "Premium beard shaping", ca: "Perfilat de barba premium" }, priceEur: 18, durationMinutes: 35, category: ["Barba"], booksyName: "Perfilado de barba premium" },
+
     { name: { es: "Cejas", en: "Eyebrows", ca: "Celles" }, priceEur: 5, durationMinutes: 15, category: ["Extra"], booksyName: "Cejas" },
-    { name: { es: "Depilación con cera", en: "Waxing", ca: "Depilacio amb cera" }, priceEur: 10, durationMinutes: 20, category: ["Extra"], booksyName: "Depilación con cera" },
-    { name: { es: "Corte jubilado", en: "Senior Haircut", ca: "Tall jubilat" }, priceEur: 16, durationMinutes: 30, category: ["Corte"], booksyName: "Corte jubilado" },
+    { name: { es: "Depilacion con cera", en: "Waxing", ca: "Depilacio amb cera" }, priceEur: 10, durationMinutes: 20, category: ["Extra"], booksyName: "Depilacion con cera" },
+    { name: { es: "Depilacion nariz", en: "Nose waxing", ca: "Depilacio nas" }, priceEur: 6, durationMinutes: 10, category: ["Extra"], booksyName: "Depilacion nariz" },
+    { name: { es: "Depilacion orejas", en: "Ear waxing", ca: "Depilacio orelles" }, priceEur: 6, durationMinutes: 10, category: ["Extra"], booksyName: "Depilacion orejas" },
 ];
 
 export function Services() {

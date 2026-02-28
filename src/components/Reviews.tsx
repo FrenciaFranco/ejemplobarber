@@ -65,6 +65,7 @@ export function Reviews() {
             title: "Reviews.",
             inBooksy: "on Booksy",
             inGoogle: "on Google Maps",
+            googleNoRating: "Google Maps listing active",
             barberLabel: "Barber",
             googleReview: "Google Maps Review",
             booksyReview: "Booksy Review",
@@ -74,6 +75,7 @@ export function Reviews() {
                 title: "Ressenyes.",
                 inBooksy: "a Booksy",
                 inGoogle: "a Google Maps",
+                googleNoRating: "Fitxa activa a Google Maps",
                 barberLabel: "Barber",
                 googleReview: "Ressenya de Google Maps",
                 booksyReview: "Ressenya de Booksy",
@@ -82,6 +84,7 @@ export function Reviews() {
                 title: "Resenas.",
                 inBooksy: "en Booksy",
                 inGoogle: "en Google Maps",
+                googleNoRating: "Ficha activa en Google Maps",
                 barberLabel: "Barbero",
                 googleReview: "Resena de Google Maps",
                 booksyReview: "Resena de Booksy",
@@ -101,7 +104,9 @@ export function Reviews() {
                     </div>
                     <span className="text-neutral-900 dark:text-white font-medium text-lg">{BOOKSY_RATING} {copy.inBooksy}</span>
                     <span className="text-neutral-300 dark:text-neutral-600">|</span>
-                    <span className="text-neutral-900 dark:text-white font-medium text-lg">{GOOGLE_RATING} {copy.inGoogle}</span>
+                    <span className="text-neutral-900 dark:text-white font-medium text-lg">
+                        {GOOGLE_RATING === "N/A" ? copy.googleNoRating : `${GOOGLE_RATING} ${copy.inGoogle}`}
+                    </span>
                 </div>
             </div>
 

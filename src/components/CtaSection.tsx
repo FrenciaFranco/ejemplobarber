@@ -40,14 +40,14 @@ export function CtaSection() {
     ];
 
     return (
-        <section className="py-32 bg-neutral-900 border-t border-neutral-800 relative w-full flex flex-col items-center justify-center text-center px-6 z-10 overflow-hidden">
+        <section className="py-32 marble-section border-t border-neutral-300 relative w-full flex flex-col items-center justify-center text-center px-6 z-10 overflow-hidden">
             <div className="max-w-3xl relative z-10 w-full flex flex-col items-center">
-                <h2 className="text-4xl md:text-6xl font-serif font-bold tracking-tight text-white mb-6">
+                <h2 className="text-4xl md:text-6xl font-serif font-bold tracking-tight text-neutral-900 mb-6">
                     {copy.titleTop} <br className="hidden md:block" />
-                    <span className="text-neutral-500">{copy.titleBottom}</span>
+                    <span className="text-neutral-600">{copy.titleBottom}</span>
                 </h2>
 
-                <p className="text-neutral-400 font-light text-lg mb-10 max-w-xl">
+                <p className="text-neutral-600 font-light text-lg mb-10 max-w-xl">
                     {copy.subtitle}
                 </p>
 
@@ -55,15 +55,15 @@ export function CtaSection() {
                     href={BOOKSY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-white text-neutral-900 px-10 py-5 text-lg font-medium hover:bg-neutral-200 transition-colors w-full sm:w-auto shadow-xl"
+                    className="bg-neutral-900 text-white px-10 py-5 text-lg font-medium hover:bg-neutral-700 transition-colors w-full sm:w-auto shadow-xl"
                 >
                     {copy.cta}
                 </a>
 
                 {/* Amenities / Features */}
-                <div className="mt-16 pt-8 border-t border-white/10 w-full grid grid-cols-2 md:grid-cols-6 gap-6 justify-center">
+                <div className="mt-16 pt-8 border-t border-neutral-300 w-full grid grid-cols-2 md:grid-cols-6 gap-6 justify-center">
                     {amenities.map((item, idx) => (
-                        <div key={idx} className="flex gap-2 flex-col items-center text-neutral-400 hover:text-white transition-colors cursor-default">
+                        <div key={idx} className="flex gap-2 flex-col items-center text-neutral-600 hover:text-neutral-900 transition-colors cursor-default">
                             {item.icon}
                             <span className="text-xs tracking-wider uppercase font-semibold mt-2">{item.label}</span>
                         </div>

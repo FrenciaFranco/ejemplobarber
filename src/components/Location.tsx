@@ -22,8 +22,8 @@ export function Location() {
     const [copied, setCopied] = useState(false);
     const copy = language === "en"
         ? {
-            title: "Our barbershops",
-            subtitle: "Barcelona (Meridiana) is already open. Coming soon: Barcelona (Sagrada Familia) and Madrid (Retiro).",
+            title: "Our barbershop",
+            subtitle: "Example location block for any barbershop in Barcelona. Replace with your real data.",
             selectedBranch: "Selected branch",
             copiedAddress: "Address copied",
             copyAddress: "Copy address",
@@ -37,8 +37,8 @@ export function Location() {
         }
         : language === "ca"
             ? {
-                title: "Les nostres barberies",
-                subtitle: "Barcelona (Meridiana) ja esta oberta. Proximes obertures: Barcelona (Sagrada Familia) i Madrid (Retiro).",
+                title: "La nostra barberia",
+                subtitle: "Bloc d'ubicacio d'exemple per a qualsevol barberia a Barcelona.",
                 selectedBranch: "Sucursal seleccionada",
                 copiedAddress: "Adreca copiada",
                 copyAddress: "Copiar adreca",
@@ -51,8 +51,8 @@ export function Location() {
                 status: { open: "Oberta", comingSoon: "Propera obertura" },
             }
             : {
-                title: "Nuestras barberias",
-                subtitle: "Barcelona (Meridiana) ya abierta. Proximas aperturas: Barcelona (Sagrada Familia) y Madrid (Retiro).",
+                title: "Nuestra barberia",
+                subtitle: "Bloque de ubicacion de ejemplo para cualquier barberia en Barcelona.",
                 selectedBranch: "Sucursal seleccionada",
                 copiedAddress: "Direccion copiada",
                 copyAddress: "Copiar direccion",
@@ -67,55 +67,25 @@ export function Location() {
 
     const branches: Branch[] = [
         {
-            id: "barcelona-meridiana",
+            id: "barcelona-ejemplo",
             city: "Barcelona",
-            zone: { es: "Meridiana", en: "Meridiana", ca: "Meridiana" },
+            zone: { es: "Zona Centro", en: "City Center", ca: "Zona Centre" },
             address: {
-                es: "Avinguda Meridiana, 1, Local 2, 08018, Barcelona",
-                en: "Avinguda Meridiana, 1, Local 2, 08018, Barcelona",
-                ca: "Avinguda Meridiana, 1, Local 2, 08018, Barcelona",
+                es: "Calle Ejemplo, 123, 08000, Barcelona",
+                en: "Example Street, 123, 08000, Barcelona",
+                ca: "Carrer Exemple, 123, 08000, Barcelona",
             },
             status: "open",
             image:
-                "https://d375139ucebi94.cloudfront.net/region2/es/121866/biz_photo/90957f91ef98499bbdc3a0fa5af429-pampa-barber-biz-photo-fb9271bc6e6a49f6b33c0dae56901d-booksy.jpeg",
-            mapsUrl: "https://maps.app.goo.gl/1FYCZyfpktLx4L8q8",
-            mapsEmbed: "https://www.google.com/maps?q=Pampa+Barber,+Avinguda+Meridiana,+1,+Barcelona&output=embed",
-        },
-        {
-            id: "barcelona-sagrada-familia",
-            city: "Barcelona",
-            zone: { es: "Sagrada Familia", en: "Sagrada Familia", ca: "Sagrada Familia" },
-            address: {
-                es: "Zona Sagrada Familia, Barcelona (proxima apertura)",
-                en: "Sagrada Familia area, Barcelona (coming soon)",
-                ca: "Zona Sagrada Familia, Barcelona (propera obertura)",
-            },
-            status: "comingSoon",
-            image:
-                "https://offloadmedia.feverup.com/barcelonasecreta.com/wp-content/uploads/2015/07/13082736/shutterstock_580489630-1.jpg",
-            mapsUrl: "https://maps.google.com/?q=Sagrada+Familia,Barcelona",
-            mapsEmbed: "https://www.google.com/maps?q=Sagrada+Familia,+Barcelona&output=embed",
-        },
-        {
-            id: "madrid-retiro",
-            city: "Madrid",
-            zone: { es: "Retiro", en: "Retiro", ca: "Retiro" },
-            address: {
-                es: "Zona Retiro, Madrid (proxima apertura)",
-                en: "Retiro area, Madrid (coming soon)",
-                ca: "Zona Retiro, Madrid (propera obertura)",
-            },
-            status: "comingSoon",
-            image:
-                "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1600&q=80",
-            mapsUrl: "https://maps.google.com/?q=Parque+del+Retiro,Madrid",
-            mapsEmbed: "https://www.google.com/maps?q=Parque+del+Retiro,+Madrid&output=embed",
+                "https://picsum.photos/seed/barber-location-main/1200/1500",
+            mapsUrl: "https://www.google.com/maps/search/Barcelona+Barber",
+            mapsEmbed: "https://www.google.com/maps?q=Barcelona+Barber&output=embed",
         },
     ];
     const branchPhotosById: Record<string, string[]> = {
-        "barcelona-meridiana": [
-            "/barbers/Meridiana/90957f91ef98499bbdc3a0fa5af429-pampa-barber-biz-photo-fb9271bc6e6a49f6b33c0dae56901d-booksy.jpeg",
-            "/barbers/Meridiana/dc25ec16b5a74fa69ece731f79e9e7-pampa-barber-biz-photo-a081f8c47fe84c518fe67094fe5028-booksy.jpeg",
+        "barcelona-ejemplo": [
+            "https://picsum.photos/seed/barber-location-photo-1/1400/900",
+            "https://picsum.photos/seed/barber-location-photo-2/1400/900",
         ],
     };
 
@@ -261,7 +231,7 @@ export function Location() {
                                 <div key={photo} className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900">
                                     <img
                                         src={photo}
-                                        alt={`PAMPA Barber ${selectedBranch.zone[language]}`}
+                                        alt={`Barcelona Barber ${selectedBranch.zone[language]}`}
                                         className="w-full h-[260px] md:h-[320px] object-cover"
                                         loading="lazy"
                                     />
